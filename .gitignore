@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+*.log
+playwright-report/
+test-results/
+.gravitas/
+.agents/
