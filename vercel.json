@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "installCommand": "npm ci",
   "buildCommand": "npm run build --workspace=@bondiq/engine && npm run build --workspace=@bondiq/frontend",
   "outputDirectory": "frontend/dist",
