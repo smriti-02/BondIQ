@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm ci",
-  "buildCommand": "npm run build --workspace=@bondiq/engine && npm run build --workspace=@bondiq/frontend && node -e \"const fs=require('fs');const hasF=fs.existsSync('frontend/dist/index.html');const hasD=fs.existsSync('dist/index.html');console.log('cwd:',process.cwd(),'hasFrontendDist:',hasF,'hasDist:',hasD);if(hasF){fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('frontend/dist','dist',{recursive:true});}else if(hasD){fs.rmSync('frontend/dist',{recursive:true,force:true});fs.mkdirSync('frontend',{recursive:true});fs.cpSync('dist','frontend/dist',{recursive:true});}else{throw new Error('No build output found in '+process.cwd());}\"",
+  "buildCommand": "npm run build --workspace=@bondiq/engine && npm run build --workspace=@bondiq/frontend && node scripts/vercel-sync.mjs",
   "outputDirectory": "frontend/dist",
   "rewrites": [
     {
