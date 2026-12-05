@@ -62,4 +62,5 @@ docker compose up --build
 - [BENCHMARKS.md](./BENCHMARKS.md) — Empirical latency, throughput, and optimization results
 - [UI_AUDIT.md](./UI_AUDIT.md), [REDESIGN_PLAN.md](./REDESIGN_PLAN.md), [EXISTING_FEATURES.md](./EXISTING_FEATURES.md)
 - [SUBMISSION.md](./SUBMISSION.md) — Yubi Problem Statement 1 executive summary
+- [DEPLOYMENT.md](./DEPLOYMENT.md) — Production deployment on Vercel, Render, and MongoDB Atlas
 - [AI_AUDIT.md](./AI_AUDIT.md) — Tooling log and real defects diagnosed

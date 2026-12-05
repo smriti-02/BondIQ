@@ -11,8 +11,8 @@ import { loginSchema, registerSchema, userPreferencesSchema } from '../validator
 function setRefreshCookie(res: Response, token: string, maxAgeMs: number): void {
   res.cookie(REFRESH_COOKIE_NAME, token, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: env.cookieSecure,
+    sameSite: env.cookieSameSite,
+    secure: env.cookieSecure || env.cookieSameSite === 'none',
     maxAge: maxAgeMs,
     path: '/api/auth',
   });
@@ -21,8 +21,8 @@ function setRefreshCookie(res: Response, token: string, maxAgeMs: number): void 
 function clearRefreshCookie(res: Response): void {
   res.clearCookie(REFRESH_COOKIE_NAME, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: env.cookieSecure,
+    sameSite: env.cookieSameSite,
+    secure: env.cookieSecure || env.cookieSameSite === 'none',
     path: '/api/auth',
   });
 }

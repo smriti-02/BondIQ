@@ -14,7 +14,17 @@ import type {
 import type { AuthUser } from '../contexts/AuthContext';
 import type { ThemePreference } from '../contexts/ThemeContext';
 
-const API_BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? '/api';
+function resolveApiBase(): string {
+  const raw = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+  if (!raw) return '/api';
+  const normalized = raw.replace(/\/+$/, '');
+  if (normalized.startsWith('http') && !normalized.endsWith('/api')) {
+    return `${normalized}/api`;
+  }
+  return normalized || '/api';
+}
+
+const API_BASE = resolveApiBase();
 
 export class ApiError extends Error {
   public readonly code: string;

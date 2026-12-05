@@ -12,10 +12,23 @@ import { seedDatabaseIfEmpty } from './seed/syntheticData.js';
 
 export function createApp(): express.Express {
   const app = express();
+  // Trust reverse proxy headers (Render / Nginx) so express-rate-limit reads real client IPs
+  app.set('trust proxy', 1);
   app.use(helmet());
   app.use(
     cors({
-      origin: env.corsOrigin === '*' ? true : env.corsOrigin,
+      origin: (origin, callback) => {
+        if (!origin || env.corsOrigins === '*') {
+          callback(null, true);
+          return;
+        }
+        const normalized = origin.replace(/\/+$/, '');
+        if (env.corsOrigins.includes(normalized)) {
+          callback(null, true);
+          return;
+        }
+        callback(null, false);
+      },
       credentials: true,
     })
   );
@@ -25,12 +38,19 @@ export function createApp(): express.Express {
     app.use(morgan('short'));
   }
 
+  app.get('/', (_req, res) => {
+    res.json({ service: 'bondiq-api', status: 'ok', health: '/api/health' });
+  });
   app.use('/api', apiRouter);
   app.use(errorHandler);
   return app;
 }
 
 async function startServer(): Promise<void> {
+  if (env.nodeEnv === 'production' && !process.env['MONGODB_URI']?.trim()) {
+    throw new Error('MONGODB_URI environment variable is required in production');
+  }
+
   try {
     await connectDatabase(env.mongodbUri, {
       serverSelectionTimeoutMS: env.nodeEnv === 'production' ? 30000 : 3000,
