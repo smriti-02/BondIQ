@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -85,6 +85,10 @@ export function LandingPage() {
   const [selectedTermIdx, setSelectedTermIdx] = useState(0);
   const [demoLoading, setDemoLoading] = useState(false);
 
+  useEffect(() => {
+    document.title = 'Wrappit — Precision Fixed-Income Valuation';
+  }, []);
+
   const handleDemoStart = async () => {
     setDemoLoading(true);
     try {
@@ -104,10 +108,10 @@ export function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-lg bg-accent text-accent-fg flex items-center justify-center font-semibold text-sm tracking-tight">
-              BQ
+              WR
             </div>
             <div>
-              <span className="text-lg font-bold tracking-tight text-ink">BondIQ</span>
+              <span className="text-lg font-bold tracking-tight text-ink">Wrappit</span>
               <span className="hidden sm:inline-block ml-2 text-xs text-ink-muted">
                 Fixed-Income Analytics
               </span>
@@ -175,7 +179,7 @@ export function LandingPage() {
                 size="lg"
                 onClick={() => navigate(isAuthenticated ? '/app' : '/login')}
               >
-                Explore BondIQ
+                Explore Wrappit
                 <ArrowRight className="w-4 h-4" />
               </Button>
               <a href="#what-is-a-bond">
@@ -396,7 +400,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Section 4: How BondIQ works */}
+      {/* Section 4: How Wrappit works */}
       <section className="border-t border-line bg-surface py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl space-y-2">
@@ -404,7 +408,7 @@ export function LandingPage() {
               Section 03 · Valuation Pipeline
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
-              How BondIQ computes fair value
+              How Wrappit computes fair value
             </h2>
           </div>
 
@@ -558,7 +562,7 @@ export function LandingPage() {
                   Honest, deterministic methodology
                 </h2>
                 <p className="text-sm text-ink-muted leading-relaxed">
-                  Every valuation in BondIQ runs on an isolated TypeScript engine verified against
+                  Every valuation in Wrappit runs on an isolated TypeScript engine verified against
                   independent closed-form financial reference formulas.
                 </p>
               </div>
@@ -578,7 +582,7 @@ export function LandingPage() {
                   },
                   {
                     title: 'Synthetic sample market data',
-                    text: 'Preloaded yield curves, benchmarks, and spreads are clearly labelled synthetic reference data—BondIQ does not claim live exchange feeds.',
+                    text: 'Preloaded yield curves, benchmarks, and spreads are clearly labelled synthetic reference data—Wrappit does not claim live exchange feeds.',
                   },
                 ].map((box) => (
                   <div key={box.title} className="p-4 rounded-lg border border-line bg-surface-muted">
@@ -608,7 +612,7 @@ export function LandingPage() {
                 size="lg"
                 className="bg-surface text-ink hover:bg-surface-muted border border-transparent"
               >
-                Open BondIQ
+                Open Wrappit
               </Button>
             </Link>
             <Button
@@ -628,7 +632,7 @@ export function LandingPage() {
       <footer className="border-t border-line bg-surface py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
           <div className="space-y-2">
-            <div className="font-bold text-base text-ink">BondIQ</div>
+            <div className="font-bold text-base text-ink">Wrappit</div>
             <p className="text-ink-muted leading-relaxed">
               High-Precision Institutional Bond Pricing Engine built for Yubi Engineering Challenge
               (Problem Statement 1).

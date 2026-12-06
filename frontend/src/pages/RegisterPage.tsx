@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import { ApiError } from '../api/client';
@@ -20,6 +20,10 @@ export function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.title = 'Create Account — Wrappit';
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,9 +68,9 @@ export function RegisterPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-accent text-accent-fg flex items-center justify-center font-semibold text-sm">
-              BQ
+              WR
             </div>
-            <span className="text-lg font-bold tracking-tight text-ink">BondIQ</span>
+            <span className="text-lg font-bold tracking-tight text-ink">Wrappit</span>
           </Link>
           <div className="flex items-center gap-3">
             <ThemeToggle compact />
@@ -81,7 +85,7 @@ export function RegisterPage() {
         <div className="w-full max-w-md space-y-5">
           <div className="text-center space-y-1.5">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
-              Create your BondIQ account
+              Create your Wrappit account
             </h1>
             <p className="text-sm text-ink-muted">
               Private calculation history, custom bond storage, and yield analytics

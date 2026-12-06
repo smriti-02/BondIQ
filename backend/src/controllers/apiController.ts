@@ -32,7 +32,7 @@ function requireParamId(req: Request, label = 'id'): string {
 export function healthCheck(_req: Request, res: Response): void {
   res.json({
     status: 'ok',
-    service: 'BondIQ API',
+    service: 'Wrappit API',
     engineVersion: ENGINE_VERSION,
     timestamp: new Date().toISOString(),
   });

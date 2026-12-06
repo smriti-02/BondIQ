@@ -1,6 +1,6 @@
-# BondIQ — Financial Methodology
+# Wrappit — Financial Methodology
 
-All BondIQ calculations execute inside `@bondiq/engine` using 40-digit arbitrary-precision decimal arithmetic (`Decimal.clone({ precision: 40, rounding: Decimal.ROUND_HALF_EVEN })`). Calendar dates are parsed strictly in UTC (`YYYY-MM-DD`) to prevent local-timezone or daylight-saving day shifts.
+All Wrappit calculations execute inside `@bondiq/engine` using 40-digit arbitrary-precision decimal arithmetic (`Decimal.clone({ precision: 40, rounding: Decimal.ROUND_HALF_EVEN })`). Calendar dates are parsed strictly in UTC (`YYYY-MM-DD`) to prevent local-timezone or daylight-saving day shifts.
 
 ---
 

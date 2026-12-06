@@ -13,9 +13,25 @@ export class HttpError extends Error {
   }
 }
 
+function extractErrorCode(err: unknown): string | number | undefined {
+  if (!err || typeof err !== 'object') return undefined;
+  const candidate = (err as { code?: unknown; cause?: { code?: unknown } }).code
+    ?? (err as { cause?: { code?: unknown } }).cause?.code;
+  if (typeof candidate === 'string' || typeof candidate === 'number') {
+    return candidate;
+  }
+  return undefined;
+}
+
+function sanitizeErrorMessage(message: string): string {
+  return message
+    .replace(/mongodb(\+srv)?:\/\/[^@\s]+@/gi, 'mongodb$1://[REDACTED]@')
+    .replace(/Bearer\s+[A-Za-z0-9\-._~+/]+=*/gi, 'Bearer [REDACTED]');
+}
+
 export function errorHandler(
   err: unknown,
-  _req: Request,
+  req: Request,
   res: Response,
   _next: NextFunction
 ): void {
@@ -64,11 +80,22 @@ export function errorHandler(
     return;
   }
 
-  const message = err instanceof Error ? err.message : 'Internal server error';
+  const errorName = err instanceof Error ? err.name : typeof err;
+  const errorCode = extractErrorCode(err);
+  const rawMessage = err instanceof Error ? err.message : String(err);
+
+  console.error('[errorHandler] Unexpected error', {
+    method: req.method,
+    path: req.path,
+    errorName,
+    ...(errorCode !== undefined ? { errorCode } : {}),
+    errorMessage: sanitizeErrorMessage(rawMessage),
+  });
+
   res.status(500).json({
     error: {
       code: 'INTERNAL_ERROR',
-      message,
+      message: 'An unexpected internal error occurred. Please try again later.',
     },
   });
 }

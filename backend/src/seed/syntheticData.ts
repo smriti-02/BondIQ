@@ -460,7 +460,7 @@ export async function ensureDemoUserSeeded() {
   }
   const passwordHash = await bcrypt.hash(DEMO_USER_PASSWORD, 10);
   return UserModel.create({
-    fullName: 'BondIQ Demo Analyst',
+    fullName: 'Wrappit Demo Analyst',
     email: DEMO_USER_EMAIL,
     passwordHash,
     role: 'DEMO',

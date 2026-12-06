@@ -4,6 +4,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/api",
+      "destination": "https://bondiq.onrender.com/api"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://bondiq.onrender.com/api/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

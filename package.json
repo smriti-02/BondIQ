@@ -11,9 +11,10 @@
   "scripts": {
     "build": "npm run build --workspace=@bondiq/engine && npm run build --workspace=@bondiq/backend && npm run build --workspace=@bondiq/frontend",
     "typecheck": "npm run build --workspace=@bondiq/engine && npm run typecheck --workspace=@bondiq/backend && npm run typecheck --workspace=@bondiq/frontend",
-    "test": "npm run test --workspace=@bondiq/engine && npm run test --workspace=@bondiq/backend",
+    "test": "npm run test --workspace=@bondiq/engine && npm run test --workspace=@bondiq/backend && npm run test --workspace=@bondiq/frontend",
     "test:engine": "npm run test --workspace=@bondiq/engine",
     "test:backend": "npm run test --workspace=@bondiq/backend",
+    "test:frontend": "npm run test --workspace=@bondiq/frontend",
     "test:e2e": "npm run test:e2e --workspace=@bondiq/frontend",
     "test:e2e:full": "node scripts/run-e2e.mjs",
     "bench": "npm run bench --workspace=@bondiq/engine",

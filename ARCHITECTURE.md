@@ -1,4 +1,4 @@
-# BondIQ — System Architecture
+# Wrappit — System Architecture
 
 ## 1. Architectural Principles
 1. **Engine Isolation**: `@bondiq/engine` is a zero-I/O, pure TypeScript financial library built on `decimal.js` (40-digit `ROUND_HALF_EVEN`) and UTC date arithmetic. It runs identically in Node.js services, benchmarks, and Vitest without database or HTTP dependencies.
@@ -7,9 +7,11 @@
 
 ## 2. Monorepo Module Layout
 ```
-BondIQ/ (h:\YUBI2)
+Wrappit (smriti-02/BondIQ)
 ├── package.json                 # npm workspaces root + dev/build/test/bench scripts
 ├── package-lock.json
+├── render.yaml                  # Render Blueprint for Express backend
+├── vercel.json                  # Root Vercel config + same-origin /api proxy rewrites
 ├── docker-compose.yml           # MongoDB 7 + Express API + Nginx/React Frontend
 ├── .env.example
 ├── packages/engine/             # @bondiq/engine (preserved pure financial core)
@@ -25,10 +27,11 @@ BondIQ/ (h:\YUBI2)
 │       ├── routes/              # apiRoutes
 │       └── seed/                # Idempotent synthetic data + demo user seeder
 └── frontend/                    # React 18 + React Router + Tailwind + Recharts
+    ├── vercel.json              # Frontend-root Vercel config + /api proxy rewrites
     └── src/
         ├── contexts/            # ThemeContext (light/dark/system), AuthContext (JWT + silent refresh)
         ├── components/ui/       # Button, Card, MetricCard, Input, Select, Dialog, Tooltip, States
-        ├── components/          # AppShell, ThemeToggle, StatusBadge
+        ├── components/          # AppShell, ThemeToggle, StatusBadge, DemoAccountCard
         ├── pages/               # Landing, Login, Register, Overview, Catalogue, BondDetails,
         │                        # Calculator, Sensitivity, MarketData, History, Learn, Settings
         └── api/                 # Typed REST client with auto-refresh & deduplication

@@ -1,4 +1,4 @@
-# BondIQ — Performance Benchmarks
+# Wrappit — Performance Benchmarks
 
 ## 1. Environment & Methodology
 - **Hardware**: AMD Ryzen 5 5500U with Radeon Graphics (12 logical cores), 5.85 GB RAM reported by Node OS

@@ -1,5 +1,5 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { api, setAuthTokenProvider, setUnauthorizedHandler } from '../api/client';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { api, setAuthTokenProvider, setUnauthorizedHandler, type AuthResponse } from '../api/client';
 import { useTheme, type ThemePreference } from './ThemeContext';
 
 export interface AuthUser {
@@ -34,10 +34,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [isInitializing, setIsInitializing] = useState(true);
+  const initRefreshPromiseRef = useRef<Promise<AuthResponse | null> | null>(null);
+  const sessionEpochRef = useRef(0);
   const { setTheme } = useTheme();
 
   const applySession = useCallback(
     (token: string, nextUser: AuthUser, syncTheme = false) => {
+      sessionEpochRef.current += 1;
       setAccessToken(token);
       setUser(nextUser);
       setAuthTokenProvider(() => token);
@@ -56,6 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   const clearSession = useCallback(() => {
+    sessionEpochRef.current += 1;
     setAccessToken(null);
     setUser(null);
     setAuthTokenProvider(() => null);
@@ -65,6 +69,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUnauthorizedHandler(async () => {
       try {
         const refreshed = await api.refresh();
+        if (!refreshed) {
+          clearSession();
+          return null;
+        }
         applySession(refreshed.accessToken, refreshed.user);
         return refreshed.accessToken;
       } catch {
@@ -76,19 +84,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    api
-      .refresh()
+    const startEpoch = sessionEpochRef.current;
+
+    if (!initRefreshPromiseRef.current) {
+      initRefreshPromiseRef.current = api.refresh().catch(() => null);
+    }
+
+    initRefreshPromiseRef.current
       .then((res) => {
         if (!active) return;
+        if (!res) {
+          if (sessionEpochRef.current === startEpoch) {
+            clearSession();
+          }
+          return;
+        }
         applySession(res.accessToken, res.user, true);
-      })
-      .catch(() => {
-        if (!active) return;
-        clearSession();
       })
       .finally(() => {
         if (active) setIsInitializing(false);
       });
+
     return () => {
       active = false;
     };

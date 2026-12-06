@@ -7,7 +7,7 @@ async function snap(page: import('@playwright/test').Page, name: string) {
   await page.screenshot({ path: `${SCREENSHOT_DIR}/${name}.png`, fullPage: false });
 }
 
-test.describe('BondIQ Redesigned Auth, Workflow & Visual QA', () => {
+test.describe('Wrappit Redesigned Auth, Workflow & Visual QA', () => {
   test('Public landing page loads without login and explains bonds & terminology', async ({
     page,
   }) => {
@@ -33,7 +33,7 @@ test.describe('BondIQ Redesigned Auth, Workflow & Visual QA', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/app');
     await expect(page).toHaveURL(/\/login/);
-    await expect(page.getByText('Sign in to BondIQ')).toBeVisible();
+    await expect(page.getByText('Sign in to Wrappit')).toBeVisible();
     await snap(page, '03-login-1440');
 
     // Invalid credentials rejected
