@@ -73,6 +73,11 @@ export async function refresh(req: Request, res: Response, next: NextFunction): 
     const rawCookie = (req.cookies as Record<string, string | undefined> | undefined)?.[
       REFRESH_COOKIE_NAME
     ];
+    if (!rawCookie || !rawCookie.trim()) {
+      clearRefreshCookie(res);
+      res.status(204).send();
+      return;
+    }
     const session = await authService.refreshAuthSession(rawCookie);
     setRefreshCookie(res, session.refreshToken, session.refreshMaxAgeMs);
     res.json({

@@ -44,6 +44,10 @@ export function AppShell({ pageTitle, breadcrumb, children }: AppShellProps) {
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    document.title = `${pageTitle} — Wrappit`;
+  }, [pageTitle]);
+
+  useEffect(() => {
     setMobileOpen(false);
     setProfileOpen(false);
   }, [location.pathname]);
@@ -96,10 +100,10 @@ export function AppShell({ pageTitle, breadcrumb, children }: AppShellProps) {
         <div className="h-16 px-5 flex items-center justify-between border-b border-line">
           <Link to="/" className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-accent text-accent-fg flex items-center justify-center font-semibold text-sm">
-              BQ
+              WR
             </div>
             <div>
-              <div className="text-base font-bold tracking-tight text-ink">BondIQ</div>
+              <div className="text-base font-bold tracking-tight text-ink">Wrappit</div>
               <div className="text-xs text-ink-muted">Valuation Desk</div>
             </div>
           </Link>
@@ -131,9 +135,9 @@ export function AppShell({ pageTitle, breadcrumb, children }: AppShellProps) {
             <div className="h-16 px-5 flex items-center justify-between border-b border-line">
               <Link to="/" className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-accent text-accent-fg flex items-center justify-center font-semibold text-sm">
-                  BQ
+                  WR
                 </div>
-                <span className="text-base font-bold text-ink">BondIQ</span>
+                <span className="text-base font-bold text-ink">Wrappit</span>
               </Link>
               <button
                 type="button"
@@ -197,7 +201,7 @@ export function AppShell({ pageTitle, breadcrumb, children }: AppShellProps) {
                 className="flex items-center gap-2 rounded-lg border border-line bg-surface-muted px-3 py-1.5 text-sm hover:border-accent/40 transition-colors"
               >
                 <div className="w-7 h-7 rounded-full bg-accent text-accent-fg flex items-center justify-center text-xs font-semibold">
-                  {user?.fullName?.slice(0, 1).toUpperCase() ?? 'B'}
+                  {user?.fullName?.slice(0, 1).toUpperCase() ?? 'W'}
                 </div>
                 <div className="hidden sm:block text-left leading-tight">
                   <div className="text-xs font-semibold text-ink max-w-[130px] truncate">

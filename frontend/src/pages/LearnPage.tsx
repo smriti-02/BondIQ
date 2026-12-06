@@ -56,7 +56,7 @@ export function LearnPage() {
         <h2 className="text-2xl font-bold tracking-tight text-ink">Learn Financial Concepts</h2>
         <p className="text-sm sm:text-base text-ink-muted mt-1 max-w-3xl">
           Practical fixed-income definitions and worked examples underlying every calculation inside
-          BondIQ.
+          Wrappit.
         </p>
       </Card>
 

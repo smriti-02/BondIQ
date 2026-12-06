@@ -1,22 +1,22 @@
-# BondIQ — Yubi Engineering Challenge Submission
+# Wrappit — Yubi Engineering Challenge Submission
 
 ## 1. Problem Definition
 Institutional fixed-income desks require deterministic, auditable bond valuation free from IEEE-754 floating-point drift, timezone date shifts, and opaque spreadsheet formulas. The challenge is to build an end-to-end Bond Pricing Engine capable of generating coupon schedules (including irregular stubs and holiday calendars), applying standard day-count conventions (`ACT/ACT`, `ACT/360`, `ACT/365`, `30/360`), solving Yield-to-Maturity (YTM), reconciling Clean/Dirty prices with Accrued Interest, analyzing rate sensitivity separately from investor demand elasticity, and persisting calculations for auditability.
 
 ## 2. Solution Approach and Use Case
-We built **BondIQ**, an institutional pricing workbench separating a pure, zero-I/O TypeScript financial core (`@bondiq/engine`) from an Express/MongoDB API and a React analytics frontend. Portfolio managers, treasury analysts, and credit desks can price bonds from market yield, solve YTM from observed prices, interpolate synthetic sovereign/corporate yield curves plus credit spreads, inspect cash-flow schedules, stress-test duration/convexity shocks, and audit historical valuation snapshots.
+We built **Wrappit**, an institutional pricing workbench separating a pure, zero-I/O TypeScript financial core (`@bondiq/engine`) from an Express/MongoDB API and a React analytics frontend. Portfolio managers, treasury analysts, and credit desks can price bonds from market yield, solve YTM from observed prices, interpolate synthetic sovereign/corporate yield curves plus credit spreads, inspect cash-flow schedules, stress-test duration/convexity shocks, and audit historical valuation snapshots.
 
 ## 3. User Interface Design
-BondIQ uses a dark-navy institutional layout (`#060A13` canvas, `#0B1120` cards, `tabular-nums` monospace numerics, restrained emerald/rose indicators) across six connected pages:
-- **Dashboard**: Portfolio KPIs, average/p95 compute latency, synthetic yield curves, calculation activity, and errors/warnings feed.
-- **Bond Calculator**: Yield, YTM-solve, and Curve+Spread modes with step-by-step DCF breakdown and cash-flow PV table.
-- **Bond Details**: Searchable catalog of 12+ seeded/custom bonds with full contractual schedules and PV charts.
-- **Sensitivity Analysis**: Interactive bps shock controls, Price-vs-Yield convexity chart, Taylor approximation comparison, and a strictly separate Demand Elasticity explorer.
-- **Market Data**: Synthetic-labeled yield curve uploader and timestamped benchmark/credit-spread observation manager.
-- **Calculation History**: Filterable MongoDB audit log with full JSON input/output snapshot inspector.
+Wrappit uses a calm editorial Light/Dark design system (warm ivory `#F4F1E9` + forest green `#183C35` light mode; charcoal-green `#17221F` + sage `#8EC1A8` dark mode; `tabular-nums` `IBM Plex Mono` numerics) across a public educational landing page, authentication flows, and the `/app/*` workbench:
+- **Overview (`/app`)**: Portfolio KPIs, average/p95 compute latency, synthetic yield curves, calculation activity, and errors/warnings feed.
+- **Bond Catalogue & Bond Details (`/app/catalogue`, `/app/bonds/:id`)**: Searchable/filterable catalog of 12+ seeded/custom bonds with dual-axis Coupon vs Principal, PV Comparison, and Cumulative charts plus sortable schedules.
+- **Bond Calculator (`/app/calculator`)**: Yield, YTM-solve, and Curve+Spread modes with step-by-step DCF breakdown, cash-flow PV table, and accessible terminology tooltips.
+- **Sensitivity Analysis (`/app/sensitivity`)**: Interactive bps shock controls, Price-vs-Yield convexity chart, Taylor approximation comparison, and a strictly separate Demand Elasticity explorer.
+- **Market Data (`/app/market-data`)**: Synthetic-labeled yield curve uploader and timestamped benchmark/credit-spread observation manager.
+- **Calculation History, Learn & Settings (`/app/history`, `/app/learn`, `/app/settings`)**: User-isolated MongoDB audit log with full JSON input/output snapshot inspector, glossary, and profile/theme preferences.
 
 ## 4. System Architecture and Technical Approach
-BondIQ is structured as a strict-TypeScript npm-workspaces monorepo:
+Wrappit is structured as a strict-TypeScript npm-workspaces monorepo:
 - **`packages/engine`**: Pure calculation engine using `Decimal.js` (`precision: 40`, `ROUND_HALF_EVEN`) and UTC `YYYY-MM-DD` arithmetic. Exposes `generatePaymentSchedule`, `priceBond`, `solveYieldToMaturity`, `analyzeBondSensitivity`, `modelDemandElasticity`, and `interpolateYieldCurve`.
 - **`backend`**: Node.js/Express REST API with Zod request validation, Mongoose persistence (`Bond`, `CalculationLog`, `MarketCurve`, `MarketObservation`), centralized error mapping, and an idempotent synthetic dataset seeder (12 diverse bonds, 4 curves, 10 observations).
 - **`frontend`**: React 18, Vite, Tailwind CSS, and Recharts consuming backend REST APIs with zero hardcoded pricing math.

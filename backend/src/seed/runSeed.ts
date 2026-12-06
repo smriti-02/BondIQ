@@ -6,7 +6,7 @@ async function main() {
   const force = process.argv.includes('--force');
   await connectDatabase(env.mongodbUri);
   const result = await seedDatabaseIfEmpty(force);
-  console.log('BondIQ seed result:', JSON.stringify(result));
+  console.log('Wrappit seed result:', JSON.stringify(result));
   await disconnectDatabase();
 }
 

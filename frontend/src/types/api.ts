@@ -7,14 +7,6 @@ import type {
   YtmSolveResult,
 } from '@bondiq/engine';
 
-export type PageId =
-  | 'dashboard'
-  | 'calculator'
-  | 'details'
-  | 'sensitivity'
-  | 'market-data'
-  | 'history';
-
 export interface BondRecord extends BondInput {
   _id: string;
   name: string;

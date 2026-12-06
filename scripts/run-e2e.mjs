@@ -9,7 +9,7 @@ import { seedDatabaseIfEmpty } from '../backend/dist/seed/syntheticData.js';
 const BACKEND_PORT = 4010;
 const FRONTEND_PORT = 5183;
 const SCREENSHOT_DIR =
-  'C:/Users/Harsh/.gemini/antigravity/brain/5259851b-efc1-4b4f-afbe-b89da50c1a54/screenshots';
+  process.env['QA_SCREENSHOT_DIR'] ?? path.resolve(process.cwd(), 'test-results/screenshots');
 
 async function waitForUrl(url, timeoutMs = 25000) {
   const start = Date.now();

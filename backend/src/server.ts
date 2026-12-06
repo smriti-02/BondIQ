@@ -39,7 +39,7 @@ export function createApp(): express.Express {
   }
 
   app.get('/', (_req, res) => {
-    res.json({ service: 'bondiq-api', status: 'ok', health: '/api/health' });
+    res.json({ service: 'wrappit-api', status: 'ok', health: '/api/health' });
   });
   app.use('/api', apiRouter);
   app.use(errorHandler);
@@ -76,7 +76,7 @@ async function startServer(): Promise<void> {
 
   const app = createApp();
   app.listen(env.port, () => {
-    console.log(`BondIQ backend listening on port ${env.port}`);
+    console.log(`Wrappit backend listening on port ${env.port}`);
   });
 }
 
@@ -86,7 +86,7 @@ const isDirectRun =
 
 if (isDirectRun && env.nodeEnv !== 'test' && !process.env['VITEST']) {
   startServer().catch((err) => {
-    console.error('Failed to start BondIQ backend:', err);
+    console.error('Failed to start Wrappit backend:', err);
     process.exit(1);
   });
 }

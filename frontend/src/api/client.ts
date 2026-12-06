@@ -14,7 +14,10 @@ import type {
 import type { AuthUser } from '../contexts/AuthContext';
 import type { ThemePreference } from '../contexts/ThemeContext';
 
-function resolveApiBase(): string {
+export function resolveApiBase(): string {
+  if (import.meta.env.PROD) {
+    return '/api';
+  }
   const raw = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
   if (!raw) return '/api';
   const normalized = raw.replace(/\/+$/, '');
@@ -39,7 +42,7 @@ export class ApiError extends Error {
 
 let getTokenFn: () => string | null = () => null;
 let onUnauthorizedFn: (() => Promise<string | null>) | null = null;
-let inflightRefresh: Promise<AuthResponse> | null = null;
+let inflightRefresh: Promise<AuthResponse | null> | null = null;
 
 export function setAuthTokenProvider(provider: () => string | null): void {
   getTokenFn = provider;
@@ -83,7 +86,7 @@ async function request<T>(
         credentials: 'include',
         headers,
       });
-      if (retry.status === 204) return undefined as T;
+      if (retry.status === 204) return null as T;
       const retryData = (await retry.json().catch(() => ({}))) as {
         error?: { code?: string; message?: string; details?: Array<{ path: string; message: string }> };
       };
@@ -104,7 +107,7 @@ async function request<T>(
   }
 
   if (res.status === 204) {
-    return undefined as T;
+    return null as T;
   }
 
   const data = (await res.json().catch(() => ({}))) as {
@@ -150,15 +153,17 @@ export const api = {
     ),
   loginDemo: () =>
     request<AuthResponse>('/auth/demo', { method: 'POST' }, { skipAuthRetry: true }),
-  refresh: () => {
+  refresh: (): Promise<AuthResponse | null> => {
     if (!inflightRefresh) {
-      inflightRefresh = request<AuthResponse>(
+      inflightRefresh = request<AuthResponse | null>(
         '/auth/refresh',
         { method: 'POST' },
         { skipAuthRetry: true }
-      ).finally(() => {
-        inflightRefresh = null;
-      });
+      )
+        .then((res) => res ?? null)
+        .finally(() => {
+          inflightRefresh = null;
+        });
     }
     return inflightRefresh;
   },

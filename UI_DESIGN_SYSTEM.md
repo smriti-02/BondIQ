@@ -1,10 +1,10 @@
-# BondIQ — UI Design System
+# Wrappit — UI Design System
 
 ## 1. Visual Direction
-BondIQ adopts a calm, editorial institutional-fintech aesthetic designed for extended analytical reading, clear numerical hierarchy, and full Light/Dark parity without generic neon accents or visual clutter.
+Wrappit adopts a calm, editorial institutional-fintech aesthetic designed for extended analytical reading, clear numerical hierarchy, and full Light/Dark parity without generic neon accents or visual clutter.
 
 ## 2. Semantic Colour Tokens
-Defined as CSS custom properties in [frontend/src/index.css](file:///h:/YUBI2/frontend/src/index.css) and mapped in [frontend/tailwind.config.js](file:///h:/YUBI2/frontend/tailwind.config.js).
+Defined as CSS custom properties in [frontend/src/index.css](./frontend/src/index.css) and mapped in [frontend/tailwind.config.js](./frontend/tailwind.config.js).
 
 ### Light Mode (Default for First-Time Users)
 | Token | Hex | Usage |
@@ -43,8 +43,8 @@ Bundled locally via `@fontsource/plus-jakarta-sans` (400/500/600/700) and `@font
 - **Financial Metrics**: `20px–28px` `IBM Plex Mono` (`tabular-nums`)
 
 ## 4. Theme Persistence & Anti-Flash
-- `ThemeProvider` ([ThemeContext.tsx](file:///h:/YUBI2/frontend/src/contexts/ThemeContext.tsx)) supports `light`, `dark`, and `system` modes, persisting to `localStorage('bondiq-theme')` and syncing to `PATCH /api/auth/preferences` when signed in.
-- [frontend/index.html](file:///h:/YUBI2/frontend/index.html) runs an inline pre-paint script in `<head>` to apply `.dark` before React mounts, preventing theme flash.
+- `ThemeProvider` ([ThemeContext.tsx](./frontend/src/contexts/ThemeContext.tsx)) supports `light`, `dark`, and `system` modes, persisting to `localStorage('bondiq-theme')` and syncing to `PATCH /api/auth/preferences` when signed in.
+- [frontend/index.html](./frontend/index.html) runs an inline pre-paint script in `<head>` to apply `.dark` before React mounts, preventing theme flash.
 - Recharts charts consume theme-aware `chartPalette` from `useTheme()`.
 
 ## 5. Reusable UI Components (`frontend/src/components/ui/`)

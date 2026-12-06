@@ -77,6 +77,12 @@ async function createRefreshSession(
   return { refreshToken: rawToken, maxAgeMs };
 }
 
+function isDuplicateKeyError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const record = err as { code?: unknown; cause?: { code?: unknown } };
+  return record.code === 11000 || record.cause?.code === 11000;
+}
+
 export async function registerUser(params: {
   fullName: string;
   email: string;
@@ -89,23 +95,53 @@ export async function registerUser(params: {
   }
 
   const passwordHash = await bcrypt.hash(params.password, BCRYPT_ROUNDS);
-  const user = await UserModel.create({
-    fullName: params.fullName.trim(),
-    email: normalizedEmail,
-    passwordHash,
-    role: 'USER',
-    themePreference: 'light',
-  });
+  let user: UserDocument;
+  try {
+    user = await UserModel.create({
+      fullName: params.fullName.trim(),
+      email: normalizedEmail,
+      passwordHash,
+      role: 'USER',
+      themePreference: 'light',
+    });
+  } catch (err) {
+    if (isDuplicateKeyError(err)) {
+      throw new HttpError(409, 'EMAIL_EXISTS', 'An account with this email already exists.');
+    }
+    throw err;
+  }
 
-  const accessToken = issueAccessToken(user);
-  const { refreshToken, maxAgeMs } = await createRefreshSession(user._id as mongoose.Types.ObjectId, true);
+  try {
+    const accessToken = issueAccessToken(user);
+    const { refreshToken, maxAgeMs } = await createRefreshSession(
+      user._id as mongoose.Types.ObjectId,
+      true
+    );
 
-  return {
-    accessToken,
-    refreshToken,
-    refreshMaxAgeMs: maxAgeMs,
-    user: toPublicUser(user),
-  };
+    return {
+      accessToken,
+      refreshToken,
+      refreshMaxAgeMs: maxAgeMs,
+      user: toPublicUser(user),
+    };
+  } catch (sessionErr) {
+    // Compensating cleanup targets only the exact user document created above
+    try {
+      await UserModel.deleteOne({ _id: user._id });
+    } catch (cleanupErr) {
+      const cleanupCode =
+        cleanupErr && typeof cleanupErr === 'object' && 'code' in cleanupErr
+          ? (cleanupErr as { code?: unknown }).code
+          : undefined;
+      console.error('[auth:register] Compensating user cleanup failed', {
+        userId: String(user._id),
+        errorName: cleanupErr instanceof Error ? cleanupErr.name : typeof cleanupErr,
+        ...(cleanupCode !== undefined ? { errorCode: cleanupCode } : {}),
+        errorMessage: cleanupErr instanceof Error ? cleanupErr.message : String(cleanupErr),
+      });
+    }
+    throw sessionErr;
+  }
 }
 
 export async function loginUser(params: {

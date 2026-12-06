@@ -64,7 +64,7 @@ export function requireAuth(
     req.user = {
       id: decoded.sub,
       email: decoded.email,
-      fullName: decoded.fullName ?? 'BondIQ User',
+      fullName: decoded.fullName ?? 'Wrappit User',
       role: decoded.role ?? 'USER',
       themePreference: decoded.themePreference ?? 'light',
     };
